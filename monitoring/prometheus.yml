@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  # Metrics Prometheus itu sendiri
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["prometheus:9090"]
+
+  # Metrics Node Exporter (host metrics)
+  - job_name: "node-exporter"
+    static_configs:
+      - targets: ["nodeexporter:9100"]
+
+  # Metrics cAdvisor (Docker container)
+  - job_name: "cadvisor"
+    static_configs:
+      - targets: ["cadvisor:8080"]
+

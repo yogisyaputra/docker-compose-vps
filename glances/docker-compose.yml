@@ -1,0 +1,18 @@
+services:
+  glances:
+    image: nicolargo/glances:latest-full
+    container_name: glances
+    pid: host                  # agar lihat proses/metrics host
+    environment:
+      - GLANCES_OPT=-w         # aktifkan web UI
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    expose:
+      - "61208"                # port internal utk network docker (bukan ke host)
+    networks:
+      - npmnet
+    restart: unless-stopped
+
+networks:
+  npmnet:
+    external: true

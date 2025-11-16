@@ -1,0 +1,16 @@
+services:
+  adminer:
+    image: adminer:latest
+    container_name: adminer
+    environment:
+      # arahkan default server ke container postgres di stack lain
+      ADMINER_DEFAULT_SERVER: pg-main
+    expose:
+      - "8080"   # hanya diekspos di network docker, bukan ke host
+    restart: unless-stopped
+    networks:
+      - npmnet
+
+networks:
+  npmnet:
+    external: true
